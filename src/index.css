@@ -1,0 +1,484 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #111112;
+    --bg-window: #18181a;
+    --bg-sidebar: #141416;
+    --bg-card: #1f1f22;
+    --bg-card-subtle: #252528;
+    --accent: #6EAB8E;
+    --accent-subtle: rgba(110, 171, 142, 0.1);
+    --accent-glow: rgba(110, 171, 142, 0.2);
+    --highlight: #6EAB8E;
+    --highlight-hover: #7ec4a1;
+    --highlight-glow: rgba(110, 171, 142, 0.25);
+    --text-main: #F2F2EF;
+    --text-muted: #9A9A9A;
+    --text-subtle: #6A6A6A;
+    --border-subtle: rgba(255,255,255,0.07);
+    --border-highlight: rgba(110, 171, 142, 0.3);
+  }
+
+  /* ── Light Theme ── */
+  [data-theme="light"] {
+    --bg-primary: #F5F4F0;
+    --bg-window: #FFFFFF;
+    --bg-sidebar: #F0EFEB;
+    --bg-card: #FAFAF8;
+    --bg-card-subtle: #F0EFEB;
+    --accent: #4A9470;
+    --accent-subtle: rgba(74, 148, 112, 0.08);
+    --accent-glow: rgba(74, 148, 112, 0.15);
+    --highlight: #4A9470;
+    --highlight-hover: #5ba882;
+    --highlight-glow: rgba(74, 148, 112, 0.2);
+    --text-main: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --text-subtle: #9B9B9B;
+    --border-subtle: rgba(0,0,0,0.08);
+    --border-highlight: rgba(74, 148, 112, 0.25);
+  }
+
+  /* ── Cosmic Theme ── */
+  [data-theme="cosmic"] {
+    --bg-primary: #0d0b18;
+    --bg-window: #13111f;
+    --bg-sidebar: #0f0d1b;
+    --bg-card: #1a1828;
+    --bg-card-subtle: #201e32;
+    --accent: #7B9BC7;
+    --accent-subtle: rgba(123, 155, 199, 0.1);
+    --accent-glow: rgba(123, 155, 199, 0.2);
+    --highlight: #A07BB5;
+    --highlight-hover: #b48fc8;
+    --highlight-glow: rgba(160, 123, 181, 0.25);
+    --text-main: #E8E6F0;
+    --text-muted: #9890b0;
+    --text-subtle: #6A6480;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-highlight: rgba(123, 155, 199, 0.25);
+  }
+
+  /* ── Matcha Theme ── */
+  [data-theme="matcha"] {
+    --bg-primary: #0e1510;
+    --bg-window: #141c16;
+    --bg-sidebar: #111812;
+    --bg-card: #1a241c;
+    --bg-card-subtle: #202c22;
+    --accent: #7FAF88;
+    --accent-subtle: rgba(127, 175, 136, 0.1);
+    --accent-glow: rgba(127, 175, 136, 0.2);
+    --highlight: #C49A6C;
+    --highlight-hover: #d4aa7c;
+    --highlight-glow: rgba(196, 154, 108, 0.25);
+    --text-main: #E8F0E9;
+    --text-muted: #96A898;
+    --text-subtle: #6A7A6B;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-highlight: rgba(127, 175, 136, 0.25);
+  }
+
+  /* ── Sunset Theme ── */
+  [data-theme="sunset"] {
+    --bg-primary: #180d1a;
+    --bg-window: #201226;
+    --bg-sidebar: #1a0f1c;
+    --bg-card: #281630;
+    --bg-card-subtle: #301c3a;
+    --accent: #C49AB0;
+    --accent-subtle: rgba(196, 154, 176, 0.1);
+    --accent-glow: rgba(196, 154, 176, 0.2);
+    --highlight: #D4836C;
+    --highlight-hover: #e49578;
+    --highlight-glow: rgba(212, 131, 108, 0.25);
+    --text-main: #F0E8EC;
+    --text-muted: #A09098;
+    --text-subtle: #706068;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-highlight: rgba(196, 154, 176, 0.25);
+  }
+
+  /* ── Ocean Theme ── */
+  [data-theme="ocean"] {
+    --bg-primary: #091620;
+    --bg-window: #0e1e2a;
+    --bg-sidebar: #0b1a24;
+    --bg-card: #142432;
+    --bg-card-subtle: #1a2c3c;
+    --accent: #5B9BAF;
+    --accent-subtle: rgba(91, 155, 175, 0.1);
+    --accent-glow: rgba(91, 155, 175, 0.2);
+    --highlight: #C4A650;
+    --highlight-hover: #d4b660;
+    --highlight-glow: rgba(196, 166, 80, 0.25);
+    --text-main: #E0EDF0;
+    --text-muted: #8AAAB8;
+    --text-subtle: #607880;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-highlight: rgba(91, 155, 175, 0.25);
+  }
+
+  /* ── Cyber Theme ── */
+  [data-theme="cyber"] {
+    --bg-primary: #0c0b14;
+    --bg-window: #12101e;
+    --bg-sidebar: #0e0d18;
+    --bg-card: #18162a;
+    --bg-card-subtle: #1e1c32;
+    --accent: #5D8FB0;
+    --accent-subtle: rgba(93, 143, 176, 0.1);
+    --accent-glow: rgba(93, 143, 176, 0.2);
+    --highlight: #A05068;
+    --highlight-hover: #b06078;
+    --highlight-glow: rgba(160, 80, 104, 0.25);
+    --text-main: #E0E8F0;
+    --text-muted: #8898B0;
+    --text-subtle: #606878;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-highlight: rgba(93, 143, 176, 0.25);
+  }
+
+  /* ── Latte Theme ── */
+  [data-theme="latte"] {
+    --bg-primary: #1a1612;
+    --bg-window: #221e1a;
+    --bg-sidebar: #1e1a16;
+    --bg-card: #2a2420;
+    --bg-card-subtle: #322c28;
+    --accent: #B09070;
+    --accent-subtle: rgba(176, 144, 112, 0.1);
+    --accent-glow: rgba(176, 144, 112, 0.2);
+    --highlight: #C4785C;
+    --highlight-hover: #d4886c;
+    --highlight-glow: rgba(196, 120, 92, 0.25);
+    --text-main: #F0EAE0;
+    --text-muted: #A09080;
+    --text-subtle: #706050;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-highlight: rgba(176, 144, 112, 0.25);
+  }
+
+  /* ── Custom Theme Baseline Fallback ── */
+  [data-theme="custom"] {
+    --bg-primary: #0e1117;
+    --bg-window: #131720;
+    --bg-sidebar: #0b0d12;
+    --bg-card: #161b24;
+    --bg-card-subtle: #1e2430;
+    --accent: #38bdf8;
+    --accent-subtle: rgba(56, 189, 248, 0.12);
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --highlight: #818cf8;
+    --highlight-hover: #9ca3af;
+    --highlight-glow: rgba(129, 140, 248, 0.25);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(56, 189, 248, 0.35);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-family, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* ── Typography System Data-Font Attributes ── */
+[data-font="inter"],
+[data-font="fredoka"],
+:root:not([data-font]) {
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-font="jakarta"] {
+  --font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+[data-font="outfit"] {
+  --font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+[data-font="jetbrains-mono"] {
+  --font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+[data-font="dm-sans"] {
+  --font-family: 'DM Sans', 'Inter', sans-serif;
+}
+
+[data-font="space-grotesk"] {
+  --font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+[data-font="lora"] {
+  --font-family: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+[data-font="quicksand"] {
+  --font-family: 'Quicksand', 'Inter', sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RECONSTRUCTED ULTRA-SMOOTH HYPNOTIC LIQUID WAVE KEYFRAMES
+   Continuous, satisfying fluid motion with multi-layer parallax
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Style A: Ambient Flow Waves (Continuous, meditative, flowing liquid undulations) */
+@keyframes waveCanopyDrift {
+  0% { transform: translate3d(-2%, 0, 0) scaleY(1); }
+  50% { transform: translate3d(-8%, 15px, 0) scaleY(1.05); }
+  100% { transform: translate3d(-14%, -10px, 0) scaleY(0.96); }
+}
+
+@keyframes waveDeepDrift {
+  0% { transform: translate3d(-2%, 0, 0) scaleY(1); }
+  50% { transform: translate3d(-9%, -16px, 0) scaleY(1.06); }
+  100% { transform: translate3d(-16%, 10px, 0) scaleY(0.95); }
+}
+
+@keyframes waveMidDrift {
+  0% { transform: translate3d(-16%, 0, 0) scaleY(1.05); }
+  50% { transform: translate3d(-9%, 16px, 0) scaleY(0.95); }
+  100% { transform: translate3d(-2%, -12px, 0) scaleY(1.05); }
+}
+
+@keyframes waveForeDrift {
+  0% { transform: translate3d(-3%, 0, 0) scaleY(0.97); }
+  50% { transform: translate3d(-10%, -14px, 0) scaleY(1.06); }
+  100% { transform: translate3d(-18%, 8px, 0) scaleY(1.01); }
+}
+
+/* Ambient Wave Class Controllers - Default (Balanced: 8.5s - 16s) */
+.wave-canopy {
+  animation: waveCanopyDrift 13.5s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.wave-deep {
+  animation: waveDeepDrift 16s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.wave-mid {
+  animation: waveMidDrift 11.5s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.wave-fore {
+  animation: waveForeDrift 8.5s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+
+/* Intensity Modifiers (Seamless duration updates without timeline reset) */
+[data-intensity="subtle"] .wave-canopy { animation-duration: 17s; }
+[data-intensity="subtle"] .wave-deep { animation-duration: 21s; }
+[data-intensity="subtle"] .wave-mid { animation-duration: 15s; }
+[data-intensity="subtle"] .wave-fore { animation-duration: 11s; }
+
+[data-intensity="vivid"] .wave-canopy { animation-duration: 10.5s; }
+[data-intensity="vivid"] .wave-deep { animation-duration: 12.5s; }
+[data-intensity="vivid"] .wave-mid { animation-duration: 9s; }
+[data-intensity="vivid"] .wave-fore { animation-duration: 6.8s; }
+
+/* Mini preview card animations (Faster for instant preview response) */
+.wave-mini-canopy { animation: waveCanopyDrift 6.5s ease-in-out infinite alternate; will-change: transform; }
+.wave-mini-deep { animation: waveDeepDrift 7.5s ease-in-out infinite alternate; will-change: transform; }
+.wave-mini-mid { animation: waveMidDrift 5.8s ease-in-out infinite alternate; will-change: transform; }
+.wave-mini-fore { animation: waveForeDrift 4.2s ease-in-out infinite alternate; will-change: transform; }
+
+/* Style B: Luminous Rings (Calm concentric halo framing timer, zero clash) */
+@keyframes luminousAuraBreathe1 {
+  0% {
+    transform: translate(-50%, -50%) scale(0.96);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.96);
+    opacity: 0.28;
+  }
+}
+
+@keyframes luminousAuraBreathe2 {
+  0% {
+    transform: translate(-50%, -50%) scale(1.04);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.04);
+    opacity: 0.45;
+  }
+}
+
+@keyframes luminousAuraBreathe3 {
+  0% {
+    transform: translate(-50%, -50%) scale(0.97);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.97);
+    opacity: 0.2;
+  }
+}
+
+@keyframes luminousHaloVeil {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.35;
+  }
+}
+
+/* Style D: Northern Aurora Borealis Curtains (Actively flowing light ribbons) */
+@keyframes auroraFlow1 {
+  0% {
+    transform: translate3d(-16%, 0, 0) skewX(-14deg) scaleY(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(14%, -45px, 0) skewX(12deg) scaleY(1.38);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-16%, 0, 0) skewX(-14deg) scaleY(1);
+    opacity: 0.55;
+  }
+}
+
+@keyframes auroraFlow2 {
+  0% {
+    transform: translate3d(14%, 0, 0) skewX(12deg) scaleY(1.25);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(-14%, 38px, 0) skewX(-12deg) scaleY(0.88);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(14%, 0, 0) skewX(12deg) scaleY(1.25);
+    opacity: 0.48;
+  }
+}
+
+
+/* Subtle ripple on button click */
+@keyframes rippleOut {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: rippleOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Legacy animation classes (kept for compatibility, now no-op or subtle) */
+@keyframes breathingPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.015); opacity: 1; }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.04) rotate(-2deg); }
+  50% { transform: scale(0.98) rotate(1deg); }
+  75% { transform: scale(1.02) rotate(-0.5deg); }
+}
+
+/* Shockwave replaced with no-op (zero visual) */
+@keyframes shockwaveRing {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-breathing {
+  animation: breathingPulse 5s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 3s ease-in-out infinite;
+}
+
+.animate-shockwave {
+  animation: shockwaveRing 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hardware-accel {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Tab Inactivity Power & Sync Preservation */
+html.tab-blurred *,
+html.tab-blurred *::before,
+html.tab-blurred *::after {
+  animation-play-state: paused !important;
+}
+
+/* Numerals Stability */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-breathing,
+  .animate-flame {
+    animation: none !important;
+  }
+}
